@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Balles dans la pièce</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#ffcf24;color:#17130a;font:18px/1.5 system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+main{padding:32px clamp(20px,6vw,90px)}
+h1{font-size:clamp(36px,5vw,60px);line-height:1.05;margin:0 0 16px}
+p{max-width:34em;margin:0 0 18px}
+button{font:700 22px system-ui,sans-serif;padding:18px 32px;border:0;border-radius:14px;background:#17130a;color:#fff;cursor:pointer;min-height:64px}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible{outline:4px solid #e8364f;outline-offset:3px}
+#etat{font-weight:600;min-height:3em;margin-top:18px}a{color:inherit;font-weight:600}
+svg{width:100%;height:100vh;display:block}
+canvas{position:fixed;inset:0}
+@media(max-width:760px){body{grid-template-columns:minmax(0,1fr)}svg{height:40vh;order:-1}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","rapier":"./vendor/rapier.mjs","iwer":"./vendor/iwer.module.min.js","sem":"./vendor/iwer-sem.min.js","devui":"./vendor/iwer-devui.module.min.js"}}</script>
+</head><body>
+<main>
+<h1>Balles dans la pièce</h1>
+<p>Des balles, des cubes et des ballons virtuels qui rebondissent sur tes vrais murs et tes vrais meubles.</p>
+<button id="ar" disabled>Chargement…</button>
+<p id="etat" role="status"></p>
+<p><a href="?sim">Essayer sur PC dans une pièce simulée</a></p>
+</main>
+<svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path fill="#f7b500" d="M0 0h600v560H0z"/><path fill="#d98d00" d="M0 560h600v240H0z"/>
+<path fill="#17130a" d="M110 470h380v26H110zM140 496h22v190h-22zM438 496h22v190h-22z"/>
+<path fill="none" stroke="#17130a" stroke-width="5" stroke-dasharray="2 16" stroke-linecap="round" d="M20 170Q150 90 230 420Q300 180 380 420Q420 300 520 640"/>
+<circle cx="230" cy="424" r="44" fill="#e8364f"/><circle cx="520" cy="640" r="44" fill="#1f7ae0"/><path fill="#fff" d="M345 382h88v88h-88z"/>
+<ellipse cx="450" cy="110" rx="58" ry="70" fill="#e8364f"/><path stroke="#17130a" stroke-width="3" fill="none" d="M450 180q-14 60 6 120"/>
+</svg>
+<script type="module" src="./main.js"></script>
+</body></html>
